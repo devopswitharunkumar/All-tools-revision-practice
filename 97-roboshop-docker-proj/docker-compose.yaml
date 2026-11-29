@@ -1,4 +1,4 @@
-name: roboshop          # COmpose Project name
+name: roboshop          # Compose Project name
 
 #network created automatically 
 networks:
@@ -135,3 +135,5 @@ services:
     - source: rabbitmq                           
       target: /var/lib/rabbitmq 
       type: volume
+
+#redis and rabbitmq we can create folder and create dockerfiles in it and just FROM instruction to download particular version  or we can directly give redis at image key without creating folders & dockerfile
