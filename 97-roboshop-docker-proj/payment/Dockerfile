@@ -21,6 +21,8 @@ RUN apk add --no-cache --virtual .build-deps gcc musl-dev linux-headers python3-
 FROM python:3.9.25-alpine3.22
 WORKDIR /app
 EXPOSE 8080
+ENV AMQP_USER=roboshop \
+    AMQP_PASS=roboshop123   
 RUN addgroup -S roboshop && adduser -S -G roboshop roboshop && \
     chown -R roboshop:roboshop /app
 COPY  --from=build_stage /install /usr/local

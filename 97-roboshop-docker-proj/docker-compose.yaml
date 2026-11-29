@@ -90,6 +90,9 @@ services:
     build: ./payment
     image: payment:v1 
     container_name: payment
+    environment:
+    - AMQP_USER=roboshop
+    - AMQP_PASS=roboshop123
     depends_on: 
     - cart
     - user
