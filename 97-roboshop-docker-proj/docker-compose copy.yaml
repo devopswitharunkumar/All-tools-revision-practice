@@ -5,14 +5,28 @@ networks:
   default:        #by default ot creates bridge so no need to mention type of network & no need to mention networks section in each service it will by default apply because we mentioned default in this defination 
     name: roboshop
     driver: bridge    #to mention type of network
+    # external: false # if true it should be created manually, if false docker creates this network
+
+volumes:      #automatically create all volumes 
+  mongodb:      # equals to --> docker volume create mongodb
+  redis:        # equals to --> docker volume create redis
+  mysql:        # equals to --> docker volume create mysql
+  rabbitmq:     # equals to --> docker volume create rabbitmq
 
 services:
   mongodb:
-    build: ./mongodb
-    image: mongodb:v1
-    container_name: mongodb
+    build: ./mongodb              # specify build context where docker files availabe 
+    image: mongodb:v1             # equals to ---> docker build -t joindevops/mongodb:v1
+    container_name: mongodb       # equals to ---> docker run -d --network roboshop joindevops/mongodb:4.0.0
     # networks:
     #   - roboshop
+    volumes:
+    - source: mongodb         # use mongodb volume above create & attach it to /data/db folder inside container & this is volume naame 
+      target: /data/db        # where should it mount in container which path  
+      type: volume 
+
+      #OR directly          
+      #mongodb: /data/db      # mongodb stores data in /data/db directory which is in container
 
   catalogue:
     build: ./catalogue
@@ -40,6 +54,10 @@ services:
     build: ./redis
     image: redis
     container_name: redis
+    volumes:
+    - source: redis       # This is ---> volume name  
+      target: /data
+      type: volume
 
   user:
     build: ./user
@@ -67,6 +85,10 @@ services:
       - MYSQL_ROOT_PASSWORD=RoboShop@1
       - MYSQL_USER=shipping
       - MYSQL_DATABASE=cities
+    volumes:
+    - source: mysql       # This is ---> volume name  
+      target: /var/lib/mysql 
+      type: volume
   
   shipping:
     build: ./shipping
@@ -85,6 +107,10 @@ services:
     environment:
     - RABBITMQ_DEFAULT_USER=roboshop
     - RABBITMQ_DEFAULT_PASS=roboshop123
+    volumes:
+    - source: rabbitmq                              # This is ---> volume name  
+      target: /var/lib/rabbitmq 
+      type: volume
 
   payment:
     build: ./payment

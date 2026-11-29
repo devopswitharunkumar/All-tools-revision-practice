@@ -29,3 +29,5 @@ RUN addgroup -S roboshop && adduser -S -G roboshop roboshop && \
 COPY --from=builder /app /app
 USER roboshop
 CMD ["node", "server.js"]
+
+# -S    --> system user 
