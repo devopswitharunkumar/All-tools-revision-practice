@@ -29,7 +29,12 @@ services:
       #mongodb: /data/db      # mongodb stores data in /data/db directory which is in container
 
   catalogue:
-    build: ./catalogue
+    build: ./catalogue          # if u gave dockerfile name as  ---> Dockerfile 
+
+      ##### if u gave dockerfile name as  ---> Dockerfiledev.prop, dockerdev etc...                 
+    # build:                    
+    #   context: .            # . --> means current directory
+    #     dockerfile: <docker_file_name>        # docker file  name given in local 
     image: catalogue:v1 
     container_name: catalogue 
     depends_on:
