@@ -3,6 +3,9 @@ kind: Pod
 metadata:
   name: roboshop_pod 
   namespace: roboshop
+  labels:
+    app: roboshop
+    environment: dev
 spec:
   containers:
   - name: Nginx_Container
