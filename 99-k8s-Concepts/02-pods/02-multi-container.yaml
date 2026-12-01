@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Pod
 metadata:
-  name: multi-container
+  name: multi_container_pod
   namespace: roboshop
 spec:
   containers:
