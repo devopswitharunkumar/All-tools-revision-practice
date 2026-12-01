@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: roboshop_pod 
+  namespace: roboshop
+spec:
+  containers:
+  - name: Nginx_Container
+    image: nginx 
+    ports:
+    - containerPort: 80 
+      protocol: TCP
