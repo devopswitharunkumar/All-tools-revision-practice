@@ -1,11 +1,12 @@
 apiVersion: v1
 kind: Pod
 metadata:
-  name: roboshop_pod 
+  name: label_pod 
   namespace: roboshop
   labels:
-    app: roboshop
+    project: roboshop
     environment: dev
+    name: pod-labels
 spec:
   containers:
   - name: Nginx_Container
