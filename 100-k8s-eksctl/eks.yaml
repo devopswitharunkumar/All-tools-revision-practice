@@ -9,12 +9,14 @@ metadata:
     project: roboshop
 
 managedNodeGroups:
-  - name: spot_instances    #for practice we use spot instances 
+  - name: Worker_nodes  
     instanceType: m5.large 
     desiredCapacity: 3
     spot: true          
 # normally in organization by default spot false but for practice purpose spot = true means we are using aws unused ec2's for lower cost 
-    ssh:
-      
+  # ssh:  we can give like this also but we do with aws configure in terminal
+    # allow: true
+    # publicKeyPath: ~/.ssh/ec2_id_rsa.pub
+
 
 
