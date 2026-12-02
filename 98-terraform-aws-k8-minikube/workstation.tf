@@ -8,7 +8,7 @@ module "ec2_instance" {
   monitoring    = true
   subnet_id     = "subnet-0d6b210bdda1a7483"
   vpc_security_group_ids = [ aws_security_group.allow_minikube.id ]
-  user_data = file ("docker_install.sh")
+  user_data = file ("docker_kubectl_install.sh")
 
   tags = {
     Terraform   = "true"
