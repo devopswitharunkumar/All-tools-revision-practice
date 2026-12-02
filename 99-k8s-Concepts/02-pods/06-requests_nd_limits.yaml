@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: requests_nd_limits_pod 
+  namespace: roboshop
+  labels:
+    project: roboshop
+    environment: dev
+    name: pod-labels
+spec:
+  containers:
+  - name: requests_nd_limits_Container
+    image: nginx 
+    ports:
+    - containerPort: 80 
+      protocol: TCP
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "68Mi"
+      limits:
+        cpu: "200m"
+        memory: "128Mi"
