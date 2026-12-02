@@ -36,7 +36,7 @@ sudo rm -f /etc/yum.repos.d/docker.com.repo
 
 sudo dnf clean all
 
-# Install Docker
+# Installing Docker
 sudo dnf -y install dnf-plugins-core &>> $LOGFILE
 VALIDATE $? "Installed dnf plugin"
 
@@ -60,11 +60,17 @@ VALIDATE $? "Added ec2-user to docker group"
 
 echo -e "$Y Please logout and login again for Docker group changes to take effect $N"
 
-# Install Kubectl
+# Kubectl Installation
 curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl" &>> $LOGFILE
+
 VALIDATE $? "Downloaded kubectl"
 
 sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl &>> $LOGFILE
+
 VALIDATE $? "Installed kubectl components"
 
+chmod +x kubectl 
 
+mv kubectl /usr/local/bin/kubectl
+
+VALIDATE $? "Kubectl installation"
