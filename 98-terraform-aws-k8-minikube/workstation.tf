@@ -1,7 +1,7 @@
 module "ec2_instance" {
   source  = "terraform-aws-modules/ec2-instance/aws"
 
-  name = "workstation"
+  name = "workstation-Minikube"
   ami = data.aws_ami.redhat-9-ami-id.id
 
   instance_type = "t3.medium"
