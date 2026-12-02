@@ -1,0 +1,49 @@
+apiVersion: v1 
+kind: ConfigMap
+metadata:
+  name: configMap_details
+  namespace: roboshop
+data:
+  course: DevOps
+  Environment: dev 
+  Project: roboshop
+  DB_PORT: 8080
+  DB: mongodb
+---
+
+apiVersion: v1 
+kind: Pod
+metadata: 
+  name: ConfigMap_pod1
+  image: nginx
+  ports:
+  - containerPort: 80 
+
+# Method -1  --> refering key and values 
+  env:
+  - name: course_details                    # Any name we can give 
+    valueFrom:
+     configMapRefKey:
+      name: configMap_details         # This name should match the above --> metadata:  name:  this value in above configMap defination
+      key: course                     # This key should match the --> data: course  --> as key in above configMap defination
+  - name: Environment_details
+    valueFrom:
+      configMapRef:
+        name: configMap_details
+        key: Environment
+---
+apiVersion: v1 
+kind: Pod
+metadata: 
+  name: ConfigMap_pod2
+  image: nginx
+  ports:
+  - containerPort: 80 
+
+# Method -2  --> refering directly like file 
+  envFrom:
+  - configMapRef:
+      name: configMap_details       # name of ConfigMap defiination metadata: name  this value 
+
+
+# Method -3 --> We can mount as volumes and use that 
