@@ -1,0 +1,17 @@
+apiVersion:
+kind: pod
+metadata:
+  name: env-pod
+spec:
+  container:
+  - name: env-container
+    image: nginx
+    ports:
+    - containerPort: 80
+    env:
+    - name: DB_HOST
+      value: mongodb
+    - name: DB_PORT
+      value: "27017"
+    - name: APP_ENV
+      value: production

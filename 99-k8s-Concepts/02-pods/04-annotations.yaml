@@ -1,0 +1,17 @@
+apiVersion: v1 
+kind: Pod
+metadata:
+  name: Anootations_pod 
+  namespace: roboshop
+  annotations: 
+    build-number: "245"
+    git-commit: "abc123"
+    owner: DevOps Team
+
+Spec:
+  containers:
+  - name: Annotation_container
+    image: nginx
+    ports:
+    - containerPort: 80 
+    
