@@ -1,0 +1,20 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: roboshop_cluster
+  region: us-east-1
+  labels:
+    resource: Cluster
+    environment: dev
+    project: roboshop
+
+managedNodeGroups:
+  - name: spot_instances    #for practice we use spot instances 
+    instanceType: m5.large 
+    desiredCapacity: 3
+    spot: true          
+# normally in organization by default spot false but for practice purpose spot = true means we are using aws unused ec2's for lower cost 
+    ssh:
+      
+
+
