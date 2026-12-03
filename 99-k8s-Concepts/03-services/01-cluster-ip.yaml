@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ClusterIP_pod 
+  namespace: roboshop
+  labels:
+    app: nginx
+    env: dev
+spec:
+  containers:
+  - name: ClusterIP_Container
+    image: nginx:latest 
+    ports:
+    - containerPort: 80 
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ClusterIP_service
+  namespace: roboshop
+spec:
+  type: ClusterIP
+  selector: 
+    app: nginx
+    env: dev
+  ports:
+  - protocol: TCP
+    port: 80              # Service port -- hit by users http://<service_name>:80
+    targetPort: 8080      #container port
+  
