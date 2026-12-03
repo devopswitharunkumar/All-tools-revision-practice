@@ -8,7 +8,7 @@ data:
   course: "DevOps"
   Environment: dev 
   Project: roboshop
-  DB-PORT: 8080
+  DB_PORT: 8080
   DB: mongodb
 # ---
 
