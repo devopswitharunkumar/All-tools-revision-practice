@@ -3,7 +3,7 @@ kind: Pod
 metadata:
   name: env-pod
 spec:
-  container:
+  containers:
   - name: env-container
     image: nginx
     ports:
