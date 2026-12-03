@@ -15,11 +15,11 @@ data:
 apiVersion: v1 
 kind: Pod
 metadata: 
-  name: ConfigMap-pod1
+  name: configMap-pod1
   namespace: roboshop
 spec:
   containers:
-  - name: ConfigMap-container1
+  - name: configMap-container1
     image: nginx
     ports:
     - containerPort: 80 
@@ -31,7 +31,7 @@ spec:
         configMapRefKey:
           name: configMap-details         # This name should match the above --> metadata:  name:  this value in above configMap defination
           key: course                     # This key should match the --> data: course  --> as key in above configMap defination
-    - name: Environment-details
+    - name: environment-details
       valueFrom:
         configMapRef:
           name: configMap-details
@@ -40,11 +40,11 @@ spec:
 apiVersion: v1 
 kind: Pod
 metadata: 
-  name: ConfigMap-pod2
+  name: configMap-pod2
   namespace: roboshop
 spec:
   containers:
-  - name: ConfigMap-container2
+  - name: configMap-container2
     image: nginx
     ports:
     - containerPort: 80 
