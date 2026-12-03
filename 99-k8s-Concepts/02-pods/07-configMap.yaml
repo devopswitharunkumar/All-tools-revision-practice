@@ -10,49 +10,49 @@ data:
   Project: "roboshop"
   DB_PORT: "8080"
   DB: "mongodb"
-# ---
+---
 
-# apiVersion: v1 
-# kind: Pod
-# metadata: 
-#   name: configMap-pod1
-#   namespace: roboshop
-# spec:
-#   containers:
-#   - name: configMap-container1
-#     image: nginx
-#     ports:
-#     - containerPort: 80 
+apiVersion: v1 
+kind: Pod
+metadata: 
+  name: configmap-pod1
+  namespace: roboshop
+spec:
+  containers:
+  - name: configmap-container1
+    image: nginx
+    ports:
+    - containerPort: 80 
 
-# # Method -1  --> refering key and values 
-#     env:
-#     - name: course-details                    # Any name we can give 
-#       valueFrom:
-#         configMapRefKey:
-#           name: configMap-details         # This name should match the above --> metadata:  name:  this value in above configMap defination
-#           key: course                     # This key should match the --> data: course  --> as key in above configMap defination
-#     - name: environment-details
-#       valueFrom:
-#         configMapRef:
-#           name: configMap-details
-#           key: Environment
-# ---
-# apiVersion: v1 
-# kind: Pod
-# metadata: 
-#   name: configMap-pod2
-#   namespace: roboshop
-# spec:
-#   containers:
-#   - name: configMap-container2
-#     image: nginx
-#     ports:
-#     - containerPort: 80 
+# Method -1  --> refering key and values 
+    env:
+    - name: course-details                    # Any name we can give 
+      valueFrom:
+        configMapRefKey:
+          name: configmap-details         # This name should match the above --> metadata:  name:  this value in above configMap defination
+          key: course                     # This key should match the --> data: course  --> as key in above configMap defination
+    - name: environment-details
+      valueFrom:
+        configMapRef:
+          name: configmap-details
+          key: Environment
+---
+apiVersion: v1 
+kind: Pod
+metadata: 
+  name: configmap-pod2
+  namespace: roboshop
+spec:
+  containers:
+  - name: configmap-container2
+    image: nginx
+    ports:
+    - containerPort: 80 
 
-# # Method -2  --> refering directly like file 
-#     envFrom:
-#     - configMapRef:
-#         name: configMap-details       # name of ConfigMap defiination metadata: name  this value 
+# Method -2  --> refering directly like file 
+    envFrom:
+    - configMapRef:
+        name: configmap-details       # name of ConfigMap defiination metadata: name  this value 
 
 
-# # Method -3 --> We can mount as volumes and use that 
+# Method -3 --> We can mount as volumes and use that 
