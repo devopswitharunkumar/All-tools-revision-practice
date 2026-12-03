@@ -1,7 +1,32 @@
 apiVersion: v1 
 kind: Pod 
 metadata: 
-  name: nodeIp_pod 
+  name: nodeport_pod 
   namespace: roboshop
   labels:
-    
+    app: node_port
+    environment: dev 
+spec:
+  containers:
+  - name: nodeport_container 
+    image: nginx
+    ports:
+    - port: 80 
+---
+apiVersion: v1 
+kind: Service 
+metadata: 
+  name: nodeport_service 
+  namespace: roboshop
+sepc:
+  type: NodePort
+  selector:
+    app: node_port
+    environment: dev 
+  ports:
+  - protocol: TCP 
+    port: 80 
+    targetPort: 8080
+    nodePort: 30020
+
+
