@@ -1,7 +1,7 @@
 apiVersion: v1 
 kind: Pod
 metadata:
-  name: Anootations_pod 
+  name: anotations-pod 
   namespace: roboshop
   annotations: 
     build-number: "245"
@@ -10,7 +10,7 @@ metadata:
 
 Spec:
   containers:
-  - name: Annotation_container
+  - name: anotation-container
     image: nginx
     ports:
     - containerPort: 80 
