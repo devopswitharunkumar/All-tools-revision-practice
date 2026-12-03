@@ -1,15 +1,11 @@
 apiVersion: v1
 kind: Pod
 metadata:
-  name: requests_nd_limits_pod 
+  name: requests-nd-limits-pod 
   namespace: roboshop
-  labels:
-    project: roboshop
-    environment: dev
-    name: pod-labels
 spec:
   containers:
-  - name: requests_nd_limits_Container
+  - name: requests-nd-limits-Container
     image: nginx 
     ports:
     - containerPort: 80 
