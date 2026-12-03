@@ -33,7 +33,7 @@ spec:
           key: course                     # This key should match the --> data: course  --> as key in above configMap defination
     - name: environment-details
       valueFrom:
-        configMapRef:
+        configMapRefKey:
           name: configmap-details
           key: Environment
 ---
