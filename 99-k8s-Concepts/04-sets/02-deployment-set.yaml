@@ -1,0 +1,26 @@
+apiVersion: apps/v1 
+kind: Deployment 
+metadata:
+  name: deployment_ds
+  namespace: roboshop
+  labels:
+    type: ds
+    project: roboshop
+
+spec:
+  replicas: 3 
+  selector:
+    matchLabels:                  # DeploymentSet labels 
+      app: deployment_set
+      env: prod 
+  template:               # Pod defination 
+    metadata:
+      labels:                 # this labels & above selector labels should match, no need to matcg metadata labels 
+        app: deployment_set    
+        env: prod  
+    spec:
+      containers:   
+      - name: deployment_cont
+        image: nginx:latest
+        ports:
+        - containerPort: 80
