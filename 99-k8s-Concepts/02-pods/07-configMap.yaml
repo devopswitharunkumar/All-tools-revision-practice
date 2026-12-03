@@ -1,3 +1,4 @@
+# We can write this configMap inanother file also & import same like that 
 apiVersion: v1 
 kind: ConfigMap
 metadata:
@@ -27,9 +28,9 @@ spec:
     env:
     - name: course_details                    # Any name we can give 
       valueFrom:
-      configMapRefKey:
-        name: configMap_details         # This name should match the above --> metadata:  name:  this value in above configMap defination
-        key: course                     # This key should match the --> data: course  --> as key in above configMap defination
+        configMapRefKey:
+          name: configMap_details         # This name should match the above --> metadata:  name:  this value in above configMap defination
+          key: course                     # This key should match the --> data: course  --> as key in above configMap defination
     - name: Environment_details
       valueFrom:
         configMapRef:
