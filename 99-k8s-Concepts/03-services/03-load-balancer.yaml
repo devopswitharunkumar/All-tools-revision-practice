@@ -1,0 +1,32 @@
+apiVersion: v1 
+kind: Pod 
+metadata: 
+  name: lb_pod 
+  namespace: roboshop
+  labels:
+    app: node_port
+    environment: dev 
+spec:
+  containers:
+  - name: lb_container 
+    image: nginx
+    ports:
+    - port: 80 
+---
+apiVersion: v1 
+kind: Service 
+metadata: 
+  name: lb_service 
+  namespace: roboshop
+spec:
+  type: LoadBalancer
+  selector:
+    app: lb_port
+    environment: dev 
+  ports:
+  - protocol: TCP 
+    port: 80 
+    targetPort: 8080
+    nodePort: 30020
+
+
