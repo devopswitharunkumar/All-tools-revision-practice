@@ -5,7 +5,7 @@ metadata:
   name: configMap-details
   namespace: roboshop
 data:
-  course: DevOps
+  course: "DevOps"
   Environment: dev 
   Project: roboshop
   DB-PORT: 8080
