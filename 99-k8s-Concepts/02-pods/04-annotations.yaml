@@ -8,7 +8,7 @@ metadata:
     git-commit: "abc123"
     owner: DevOps Team
 
-Spec:
+spec:
   containers:
   - name: anotation-container
     image: nginx
