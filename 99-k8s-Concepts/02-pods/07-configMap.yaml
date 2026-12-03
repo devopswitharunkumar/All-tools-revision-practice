@@ -2,7 +2,7 @@
 apiVersion: v1 
 kind: ConfigMap
 metadata:
-  name: configMap-details
+  name: configmap-details
   namespace: roboshop
 data:
   course: "DevOps"
