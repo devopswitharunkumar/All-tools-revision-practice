@@ -5,7 +5,7 @@ metadata:
   namespace: roboshop
 spec:
   containers:
-  - name: Nginx-Container
+  - name: nginx-container
     image: nginx 
     ports:
     - containerPort: 80 
