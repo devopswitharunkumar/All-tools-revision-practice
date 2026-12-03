@@ -1,0 +1,26 @@
+apiVersion: apps/v1 
+kind: ReplicaSet 
+metadata:
+  name: replicaset_rs
+  namespace: roboshop
+  labels:
+    type: rs
+    project: roboshop
+
+spec:
+  replicas: 3 
+  selector:
+    matchLabels:          # ReplicaSet labels 
+      app: replica_set
+      env: dev 
+  template:               # Pod defination 
+    metadata:
+      labels:                 # this labels & above selector labels should match, no need to matcg metadata labels 
+        app: replica_set    
+        env: dev  
+    spec:
+      containers:   
+      - name: replica_cont
+        image: nginx:latest
+        ports:
+        - containerPort: 8080
