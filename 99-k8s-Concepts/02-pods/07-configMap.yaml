@@ -28,12 +28,12 @@ spec:
     env:
     - name: course-details                    # Any name we can give 
       valueFrom:
-        configMapRefKey:
+      - configMapRefKey:
           name: configmap-details         # This name should match the above --> metadata:  name:  this value in above configMap defination
           key: course                     # This key should match the --> data: course  --> as key in above configMap defination
     - name: environment-details
       valueFrom:
-        configMapRefKey:
+      - configMapRefKey:
           name: configmap-details
           key: Environment
 ---
