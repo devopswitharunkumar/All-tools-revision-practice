@@ -4,7 +4,7 @@ metadata:
   name: ClusterIP_pod 
   namespace: roboshop
   labels:
-    app: nginx
+    app: nginx-clusterip
     env: dev
 spec:
   containers:
@@ -22,7 +22,7 @@ metadata:
 spec:
   type: ClusterIP
   selector: 
-    app: nginx
+    app: nginx-clusterip
     env: dev
   ports:
   - protocol: TCP
