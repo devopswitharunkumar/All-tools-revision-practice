@@ -16,8 +16,6 @@ spec:
       tier: db 
   template:           # Pod defination labels --> this labels & selector labels should must match 
     metadata:
-      name: mongodb
-      namespace: roboshop
       labels:
         app: mongodb
         project: roboshop
