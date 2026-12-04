@@ -6,7 +6,7 @@ metadata:
   labels:
     app: catalogue
     project: roboshop
-    tier: app 
+    tier: backend 
 data:
   MONGO: "true"
   MONGO_URL: "mongodb://mongodb:27017/catalogue"
@@ -19,20 +19,20 @@ metadata:
   labels:
     app: catalogue
     project: roboshop
-    tier: app 
+    tier: backend 
 spec:
   replicas: 1
   selector:
     matchLabels: 
       app: catalogue
       project: roboshop
-      tier: app 
+      tier: backend 
   template:
     metadata:
       labels:
         app: catalogue
         project: roboshop
-        tier: app 
+        tier: backend 
     spec:
       containers:
       - name: catalogue
@@ -50,12 +50,12 @@ metadata:
   labels:
     app: catalogue
     project: roboshop
-    tier: app
+    tier: backend
 spec:
   selector:
     app: catalogue
     project: roboshop
-    tier: app
+    tier: backend
   ports:
   - protocol: TCP 
     port: 8080
