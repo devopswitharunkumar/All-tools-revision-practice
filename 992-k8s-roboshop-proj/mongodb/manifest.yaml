@@ -4,9 +4,9 @@ metadata:
   name: mongodb-ds
   namespace: roboshop
   labels:             # Deployment labels   ---> We can keep any label key & value here 
-  app: mongodb
-  project: roboshop
-  tier: db 
+    app: mongodb
+    project: roboshop
+    tier: db 
 spec:
   replicas: 1
   selector:       # these labels are used to find the pods 
