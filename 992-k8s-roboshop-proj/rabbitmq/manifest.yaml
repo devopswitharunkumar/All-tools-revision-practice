@@ -4,7 +4,7 @@ metadata:
   name: rabbitmq-configmap
   namespace: roboshop
 data:
-  RABBITMQ_DEFAULT_USER=roboshop
+  RABBITMQ_DEFAULT_USER: "roboshop"
 ---
 apiVersion: v1
 kind: Secret
