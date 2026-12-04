@@ -10,7 +10,7 @@ metadata:
 data:
   MONGO: "true"
   MONGO_URL: "mongodb://mongodb:27017/users"
-  REDIS_HOST: "redis"
+  REDIS_HOST: redis
 ---
 apiVersion: apps/v1 
 kind: Deployment
