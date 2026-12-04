@@ -40,7 +40,7 @@ spec:
         image: narupallearun/user:v1
         imagePullPolicy: Always 
         envFrom:
-        - configMap Ref:
+        - configMapRef:
             name: user-configmap
 ---
 apiVersion: v1
