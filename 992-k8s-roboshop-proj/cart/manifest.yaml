@@ -40,7 +40,7 @@ spec:
         image: narupallearun/cart:v1
         imagePullPolicy: Always 
         envFrom:
-        - configMapKeyRef:
+        - configMapRef:
             name: cart-configmap
 ---
 apiVersion: v1
