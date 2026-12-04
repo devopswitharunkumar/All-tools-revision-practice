@@ -1,7 +1,7 @@
 apiVersion: apps/v1 
 kind: Deployment
 metadata:
-  name: mongodb
+  name: mongodb-ds
   namespace: roboshop
   labels:             # Deployment labels   ---> We can keep any label key & value here 
   app: mongodb
