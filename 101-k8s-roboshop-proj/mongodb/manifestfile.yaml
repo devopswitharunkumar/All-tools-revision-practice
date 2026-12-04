@@ -36,6 +36,10 @@ kind: Service
 metadata:
   name: mongodb_service
   namespace: roboshop
+  labels:
+    app: mongodb
+    project: roboshop
+    tier: db 
 spec:
   selector:                 # This selector labels & Above Pod labels in Deployment.spec.template.labels should match (means Pod labels) should match 
     app: mongodb
