@@ -1,0 +1,50 @@
+apiVersion: apps/v1 
+kind: Deployment
+metadata:
+  name: rabbitmq-ds
+  namespace: roboshop
+  labels:                   # Deployment labels   ---> We can keep any label key & value here 
+    app: rabbitmq
+    project: roboshop
+    tier: db 
+spec:
+  replicas: 1
+  selector:                   # these labels are used to find the pods 
+    matchLabels:
+      app: rabbitmq
+      project: roboshop
+      tier: db 
+  template:                    # Pod defination labels --> this labels & selector labels should must match 
+    metadata:
+      labels:
+        app: rabbitmq
+        project: roboshop
+        tier: db 
+    spec:
+      containers:
+      - name: rabbitmq
+        image: narupallearun/rabbitmq:v1
+        imagePullPolicy: Always 
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq
+  namespace: roboshop
+  labels:
+    app: rabbitmq
+    project: roboshop
+    tier: db 
+spec:
+  selector:                      # This selector labels & Above Pod labels in Deployment.spec.template.labels should match (means Pod labels) should match 
+    app: rabbitmq
+    project: roboshop
+    tier: db 
+  ports:
+  - protocol: TCP 
+    port: 5672                     # Service port
+    targetPort: 5672              # container port where Application is running 
+
+# Mandatory to match 
+# Service selector must match the Pod labels
+# Deployment.spec.selector.matchLabels should match with Deployment.spec.template.labels(pod labels)
