@@ -1,0 +1,12 @@
+apiVersion: v1 
+kind: Pod 
+metadata: 
+  name: debug-pod
+  namespace: roboshop
+spec:
+  containers:
+  - name: debug-container
+    image: narupallearun/debug:v1
+    command: ["sleep", "100000"]    # pod will be in 100000 sec's so we can debug
+    ports:
+    - containerPort: 80
