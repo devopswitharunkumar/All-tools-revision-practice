@@ -1,3 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: 
+  name: rabbitmq-configmap
+  namespace: roboshop
+data:
+  RABBITMQ_DEFAULT_USER=roboshop
+---
+apiVersion: v1
+kind: Secret
+metadata: 
+  name: rabbitmq-secrets
+  namespace: roboshop
+type: Opaque
+data:
+  RABBITMQ_DEFAULT_PASS: "cm9ib3Nob3AxMjM="          #PASSWORD: roboshop123
+---
 apiVersion: apps/v1 
 kind: Deployment
 metadata:
@@ -25,6 +42,11 @@ spec:
       - name: rabbitmq
         image: narupallearun/rabbitmq:v1
         imagePullPolicy: Always 
+        envFrom:
+        - configMapRef:
+            name: rabbitmq-configmap
+        - secretRef:
+            name: rabbitmq-secrets
 ---
 apiVersion: v1
 kind: Service
