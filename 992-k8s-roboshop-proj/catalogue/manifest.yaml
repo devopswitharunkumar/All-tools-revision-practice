@@ -39,7 +39,7 @@ spec:
         image: narupallearun/catalogue:v1
         imagePullPolicy: Always 
         envFrom:
-        - configMapKeyRef:
+        - configMapRef:
             name: catalogue-configmap
 ---
 apiVersion: v1
