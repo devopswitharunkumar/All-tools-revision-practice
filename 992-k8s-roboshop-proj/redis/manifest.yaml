@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: redis-ds
   namespace: roboshop
-    labels:                   # Deployment labels   ---> We can keep any label key & value here 
+  labels:                   # Deployment labels   ---> We can keep any label key & value here 
     app: redis
     project: roboshop
     tier: db 
