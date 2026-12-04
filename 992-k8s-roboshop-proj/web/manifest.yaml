@@ -96,9 +96,9 @@ data:
             proxy_pass http://user:8080/;
         }
 
-        # location /api/cart/ {
-        #     proxy_pass http://cart:8080/;
-        # }
+        location /api/cart/ {
+            proxy_pass http://cart:8080/;
+        }
       }
     }
 ---
