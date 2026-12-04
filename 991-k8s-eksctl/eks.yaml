@@ -1,18 +1,21 @@
 apiVersion: eksctl.io/v1alpha5
 kind: ClusterConfig
 metadata:
-  name: roboshop_cluster
+  name: roboshop-cluster
   region: us-east-1
   labels:
-    resource: Cluster
+    app: cluster
     environment: dev
     project: roboshop
 
 managedNodeGroups:
-  - name: Worker_nodes  
+  - name: worker-nodes  
     instanceType: m5.large 
     desiredCapacity: 3
-    spot: true          
+    spot: true   
+    # min_size: 1
+    # max_size: 3
+   
 # normally in organization by default spot false but for practice purpose spot = true means we are using aws unused ec2's for lower cost 
   # ssh:  we can give like this also but we do with aws configure in terminal
     # allow: true
