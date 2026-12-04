@@ -3,10 +3,7 @@ kind: ClusterConfig
 metadata:
   name: roboshop-cluster
   region: us-east-1
-  labels:
-    app: cluster
-    environment: dev
-    project: roboshop
+  # It doesnt Support to give labels because it is not a kubernetes API resource stored in etcd
 
 managedNodeGroups:
   - name: worker-nodes  
