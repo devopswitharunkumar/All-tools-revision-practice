@@ -2,8 +2,11 @@ apiVersion: eksctl.io/v1alpha5
 kind: ClusterConfig
 metadata:
   name: roboshop-cluster
-  region: us-east-1
+  region: us-east-1           # All 3 nodes will be created in this single region
   # It doesnt Support to give labels because it is not a kubernetes API resource stored in etcd
+
+  # Note: EKS control plane itself still requires at least 2 AZs in the region
+  #availabilityZones: ["ap-south-1a", "ap-south-1b"]
 
 managedNodeGroups:
   - name: worker-nodes  
@@ -12,6 +15,7 @@ managedNodeGroups:
     spot: true   
     # min_size: 1
     # max_size: 3
+    #availabilityZones: ["us-east-1a"]         # Forces all 3 nodes into one specific AZ
    
 # normally in organization by default spot false but for practice purpose spot = true means we are using aws unused ec2's for lower cost 
   # ssh:  we can give like this also but we do with aws configure in terminal
