@@ -1,4 +1,16 @@
 apiVersion: v1
+kind: ConfigMap
+metadata: 
+  name: payment-configmap
+  namespace: roboshop
+data:
+  USER_PORT: "8080"
+  CART_HOST: "cart"
+  CART_PORT: "8080"
+  USER_HOST: "user"
+  AMQP_HOST: "rabbitmq"
+---
+apiVersion: v1
 kind: Secret
 metadata: 
   name: payment-secrets
