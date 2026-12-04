@@ -48,6 +48,8 @@ spec:
         image: narupallearun/payment:v1
         imagePullPolicy: Always 
         envFrom:
+        - configMapRef:
+            name: payment-configmap
         - secretRef:
             name: payment-secrets
 ---
