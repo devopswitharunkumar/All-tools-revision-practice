@@ -139,13 +139,13 @@ spec:
         configMap: 
           name: web-configmap
           items:
-            key: nginx.conf     # refer this name in above ConfigMap.data   block 
+          - key: nginx.conf     # refer this name in above ConfigMap.data   block 
             path: nginx.conf
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: web-service
+  name: web
   namespace: roboshop
   labels:
     app: web
