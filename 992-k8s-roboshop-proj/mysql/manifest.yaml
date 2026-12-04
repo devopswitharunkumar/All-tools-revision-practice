@@ -1,0 +1,71 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mysql-configmap
+  namespace: roboshop
+data:
+  MYSQL_DATABASE: "cities"
+  MYSQL_USER: "shipping"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: mysql-secrets
+  namespace: roboshop
+type: Opaque
+data:
+  MYSQL_ROOT_PASSWORD: "Um9ib1Nob3BAMQ=="
+  MYSQL_PASSWORD: "Um9ib1Nob3BAMQ=="                # password : RoboShop@1
+  MYSQL_ALLOW_EMPTY_PASSWORD: "eWVzCg=="
+---
+apiVersion: apps/v1 
+kind: Deployment
+metadata:
+  name: mysql-ds
+  namespace: roboshop
+  labels:             
+    app: mysql
+    project: roboshop
+    tier: db 
+spec:
+  replicas: 1
+  selector:       
+    matchLabels:
+      app: mysql
+      project: roboshop
+      tier: db 
+  template:           
+    metadata:
+      labels:
+        app: mysql
+        project: roboshop
+        tier: db 
+    spec:
+      containers:
+      - name: mysql
+        image: narupallearun/mysql:v1
+        imagePullPolicy: Always   
+        envFrom:
+        - configMapRef:
+            name: mysql-configmap
+        - secretRef:
+            name: mysql-secrets
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql
+  namespace: roboshop
+  labels:
+    app: mysql
+    project: roboshop
+    tier: db 
+spec:
+  selector:                 
+    app: mysql
+    project: roboshop
+    tier: db 
+  ports:
+  - protocol: TCP 
+    port: 3306              
+    targetPort: 3306  
