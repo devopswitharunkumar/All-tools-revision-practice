@@ -1,0 +1,139 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: 
+  name: filebeat-configmap
+  namespace: roboshop
+data:
+  filebeat.yml: |
+    filebeat:
+      config:
+        modules:
+          path: /usr/share/filebeat/modules.d/*.yml
+          reload:
+            enabled: true
+      modules:
+      - module: nginx
+        access:
+          var.paths: ["/var/log/nginx/access.log*"]
+        error:
+          var.paths: ["/var/log/nginx/error.log*"]
+    output:
+      elasticsearch:
+        hosts: ["elasticsearch:9200"]
+---
+apiVersion: apps/v1 
+kind: Deployment 
+metadata:
+  name: deployment_ds
+  namespace: roboshop
+  labels:
+    type: ds
+    project: roboshop
+
+spec:
+  replicas: 1 
+  selector:
+    matchLabels:                  # DeploymentSet labels 
+      app: deployment_set
+      env: prod 
+  template:               # Pod defination 
+    metadata:
+      labels:                 # this labels & above selector labels should match, no need to matcg metadata labels 
+        app: deployment_set    
+        env: prod  
+    spec:
+      containers:   
+      - name: deployment_cont
+        image: nginx:latest
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: emptydir-vol
+          mountPath: /var/log/nginx
+          readOnly: true
+      - name: filebeat-container
+        image: docker.elastic.co/beats/filebeat:7.17.3
+        volumeMounts:
+        - name: emptydir-vol
+          mountPath: /var/log/nginx
+          readOnly: true
+        - name: filebeat-vol
+          mountPath: /usr/share/filebeat/filebeat.yml
+          subPath: filebeat.yml
+          readOnly: true
+      volumes:
+      - name: emptydir-vol
+        emptyDir: {}
+      - name: filebeat-vol
+        configMap:
+          name: filebeat-configmap
+          items:
+          - key: filebeat.yml
+            path: filebeat.yml
+---
+# Elasticsearch creation
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: elasticsearch-ds
+  namespace: roboshop
+  labels:
+    app: elasticsearch
+    project: roboshop
+    tier: logging
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: elasticsearch
+      project: roboshop
+      tier: logging
+  template:
+    metadata:
+      labels:
+        app: elasticsearch
+        project: roboshop
+        tier: logging
+    spec:
+      containers:
+      - name: elasticsearch
+        image: docker.elastic.co/elasticsearch/elasticsearch:7.17.3
+        ports:
+        - containerPort: 9200
+        - containerPort: 9300
+        env:
+        - name: discovery.type
+          value: single-node
+        - name: ES_JAVA_OPTS
+          value: "-Xms512m -Xmx512m"
+        - name: xpack.security.enabled
+          value: "false"
+        resources:
+          requests:
+            memory: 1Gi
+            cpu: 500m
+          limits:
+            memory: 2Gi
+            cpu: "1"
+
+---
+# 4. Elasticsearch Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: elasticsearch
+  namespace: roboshop
+spec:
+  selector:
+    app: elasticsearch
+    project: roboshop
+    tier: logging
+  ports:
+  - name: http
+    protocol: TCP
+    port: 9200
+    targetPort: 9200        #port 9200 is used for REST API communication.
+  - name: transport
+    protocol: TCP
+    port: 9300  
+    targetPort: 9300          #port 9300 is used for internal node-to-node communication, important when you configure multiple Elasticsearch nodes.
