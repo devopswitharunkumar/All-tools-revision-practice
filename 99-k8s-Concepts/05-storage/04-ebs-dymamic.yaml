@@ -1,0 +1,45 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ebs-dynamic-pvc
+spec:
+  storageClassName: ebs-dynamic-sc      # created from ebs-storageclass.yaml file & give same name of StorageClass
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 4Gi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ebs-dynamic-pod
+  labels:
+    demo: ebs-dynamic
+spec:
+  containers:
+  - name: nginx-container
+    image: nginx 
+    volumeMounts:
+    - name: ebs-dynamic-vol
+      mountPath: /usr/share/nginx/html
+  nodeSelector:
+    zone: 1b
+ 
+  volumes:
+  - name: ebs-dynamic-vol
+    PersistentVolumeClaim:
+      claimName: ebs-dynamic-pvc
+---
+apiVersion: v1
+kind: Service
+metadata: 
+  name: ebs-dynamic-service
+spec:
+  type: LoadBalancer
+  selector:
+    demo: ebs-dynamic
+  port:
+  - protocol: TCP 
+    port: 80
+    targetPort: 80
