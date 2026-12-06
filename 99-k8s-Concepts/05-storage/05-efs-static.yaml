@@ -1,0 +1,65 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: efs-static-pv
+spec:
+  # capacity:
+  #   storage: 10Gi # No need this storage grows automatically based on usage because it is like cloud drive
+  accessModes:
+    - ReadWriteOnce
+  volumeMode: Filesystem
+  storageClassName: ""
+  persistentVolumeReclaimPolicy: Retain
+  csi: 
+    driver: efs.csi.aws.com 
+    fsType: ext4
+    VolumeHandle: <EFS VOLUME_ID created manually in AWS console --> EFS>
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: efs-static-pvc
+spec:
+  storageClassName: ""
+  volumeName: efs-static-pv
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 8Gi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: efs-static-pod
+  labels:
+    demo: efs-static
+spec:
+  containers:
+  - name: nginx-container
+    image: nginx 
+    volumeMounts:
+    - name: efs-static-vol
+      mountPath: /usr/share/nginx/html
+  nodeSelector:
+    zone: 1b
+  volumes:
+  - name: efs-static-vol
+    PersistentVolumeClaim:
+      claimName: efs-static-pvc
+---
+apiVersion: v1
+kind: Service
+metadata: 
+  name: efs-static-service
+spec:
+  type: LoadBalancer
+  selector:
+    demo: efs-static
+  port:
+  - protocol: TCP 
+    port: 80
+    targetPort: 80
+
+
+# Do this ----> kubectl label nodes <node id take from above command> zone=1b & mention nodeSelector in above
