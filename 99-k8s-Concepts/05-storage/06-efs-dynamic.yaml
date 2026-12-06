@@ -3,7 +3,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: efs-dynamic-pvc
 spec:
-  storageClassName: efs-dynamic-sc      # created from efs-storageclass.yaml file & give same name of StorageClass
+  storageClassName: efs-dynamic-sc        # created from efs-storageclass.yaml file & give same name of StorageClass
   accessModes:
     - ReadWriteOnce
   resources:

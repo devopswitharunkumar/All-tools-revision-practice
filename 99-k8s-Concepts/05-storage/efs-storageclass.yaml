@@ -9,7 +9,8 @@ parameters:
   provisioningMode: efs-ap
   fileSystemId: <EFS File_System_ID created manually in AWS console --> EFS>    ##we create EFS manually that efs id 
   directoryPerms: "700"
-  gidRangeStart: "1000" # optional
-  gidRangeEnd: "2000" # optional
-  basePath: "/roboshop" # optional it is the root directory created in efs volume under this we will have seperate access points 
+  gidRangeStart: "1000"     # optional
+  gidRangeEnd: "2000"     # optional
+  basePath: "/roboshop"     # optional it is the root directory created in efs volume under this we will have seperate access points 
+
 
