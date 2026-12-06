@@ -1,0 +1,54 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: efs-dynamic-pvc
+spec:
+  storageClassName: efs-dynamic-sc      # created from efs-storageclass.yaml file & give same name of StorageClass
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 4Gi
+---
+apiVersion: apps/v1 
+kind: Deployment 
+metadata:
+  name: efs-deployment_ds
+  labels:
+    demo: efs-dynamic
+
+spec:
+  replicas: 3 
+  selector:
+    matchLabels:                  
+      demo: efs-dynamic 
+  template:               
+    metadata:
+      labels:             
+        demo: efs-dynamic 
+    spec:
+      containers:   
+      - name: efs-dynamic-cont
+        image: nginx:latest
+        volumeMounts:
+        - name: efs-dynamic-vol
+          mountPath: /usr/share/nginx/html
+      nodeSelector:
+        zone: 1b
+      volumes:
+      - name: efs-dynamic-vol
+        PersistentVolumeClaim:
+          claimName: efs-dynamic-pvc
+---
+apiVersion: v1
+kind: Service
+metadata: 
+  name: efs-dynamic-service
+spec:
+  type: LoadBalancer
+  selector:
+    demo: efs-dynamic
+  port:
+  - protocol: TCP 
+    port: 80
+    targetPort: 80

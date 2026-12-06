@@ -13,7 +13,7 @@ spec:
   csi: 
     driver: efs.csi.aws.com 
     fsType: ext4
-    VolumeHandle: <EFS VOLUME_ID created manually in AWS console --> EFS>
+    VolumeHandle: <EFS File_System_ID created manually in AWS console --> EFS>
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
