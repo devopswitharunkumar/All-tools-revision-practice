@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.statefulset.componentName }}
+  labels:
+    app: mongodb
+    project: roboshop
+    tier: db 
+spec:
+  ports:
+  - name: mongodb
+    protocol: TCP
+    port: 27017
+    targetPort: 27017
+  clusterIP: None 
+  selector:          # this and template lables in statefulset should match 
+    app: mongodb
+    project: roboshop
+    tier: db 

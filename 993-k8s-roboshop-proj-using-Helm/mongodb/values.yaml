@@ -1,0 +1,6 @@
+statefulset:
+  replicas: 3
+  imageName: mongodb
+  imageVersion: v1
+  componentName: mongodb
+  mountPath: /data/db
