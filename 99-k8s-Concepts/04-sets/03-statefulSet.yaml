@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: nginx-sfst
+spec:
+  selector:
+    matchLabels:
+      app: nginx                # has to match .spec.template.metadata.labels
+  serviceName: "nginx"
+  replicas: 3                       # by default is 1
+  minReadySeconds: 10               # by default is 0
+  template:
+    metadata:
+      labels:
+        app: nginx            # has to match .spec.selector.matchLabels
+    spec:
+      terminationGracePeriodSeconds: 10
+      containers:
+      - name: nginx
+        image: registry.k8s.io/nginx-slim:0.24
+        ports:
+        - containerPort: 80
+          name: web
+        volumeMounts:
+        - name: statefulset-pvc
+          mountPath: /usr/share/nginx/html
+  volumeClaimTemplates:                     # This is equal to PVC defination 
+  - metadata:
+      name: statefulset-pvc
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      storageClassName: "ebs-dynamic-sc"        # name taken from D:\All_tools_concepts_practice\99-k8s-Concepts\05-storage\ebs-storageclass.yaml we need to create that first
+      resources:
+        requests:
+          storage: 1Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx
+  labels:
+    app: nginx
+spec:
+  ports:
+  - port: 80
+    name: web
+  clusterIP: None
+  selector:
+    app: nginx
+---
