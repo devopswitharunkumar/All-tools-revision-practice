@@ -14,7 +14,7 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   name: roboshop-read-pods
-  namespace: default
+  namespace: roboshop
   # You can specify more than one "subject"
 subjects:
 - kind: User
