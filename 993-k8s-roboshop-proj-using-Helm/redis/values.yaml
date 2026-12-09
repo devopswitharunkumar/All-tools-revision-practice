@@ -1,0 +1,6 @@
+statefulset:
+  replicas: 2
+  imageName: redis
+  imageVersion: v1
+  componentName: redis
+  mountPath: /data
