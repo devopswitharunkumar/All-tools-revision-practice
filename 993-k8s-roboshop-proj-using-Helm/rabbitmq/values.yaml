@@ -1,0 +1,6 @@
+statefulset:
+  replicas: 2
+  imageName: rabbitmq
+  imageVersion: v1
+  componentName: rabbitmq
+  mountPath: /var/lib/rabbitmq
