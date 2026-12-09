@@ -1,5 +1,5 @@
 statefulset:
-  replicas: 3
+  replicas: 2
   imageName: mongodb
   imageVersion: v1
   componentName: mongodb
