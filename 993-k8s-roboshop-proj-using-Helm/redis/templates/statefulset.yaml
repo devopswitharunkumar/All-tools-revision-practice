@@ -32,7 +32,7 @@ spec:
         #   name: redis
         volumeMounts:
         - name: redis-statefulset-pvc
-          mountPath:  {{ .Values.statefulset.mountPath }} 
+          mountPath: {{ .Values.statefulset.mountPath }} 
   volumeClaimTemplates:                                         # This is equal to PVC defination 
   - metadata:
       name: redis-statefulset-pvc
