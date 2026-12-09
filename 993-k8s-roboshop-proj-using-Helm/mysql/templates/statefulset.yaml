@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ .Values.statefulset.componentName }} 
+  namespace: roboshop
+  labels:
+    app: mysql                         # no need to match any 
+    project: roboshop
+    tier: db
+spec:
+  selector:
+    matchLabels:
+      app: mysql
+      project: roboshop
+      tier: db                                      # has to match .spec.template.metadata.labels
+  serviceName: {{ .Values.statefulset.componentName }}  
+  replicas: {{ .Values.statefulset.replicas }}                             # by default is 1
+  # minReadySeconds: 10                                               # by default is 0
+  template:
+    metadata:
+      labels:
+        app: mysql
+        project: roboshop
+        tier: db                    # has to match .spec.selector.matchLabels
+    spec:
+      terminationGracePeriodSeconds: 10
+      containers:
+      - name: {{ .Values.statefulset.componentName }} 
+        image: narupallearun/{{ .Values.statefulset.imageName }}:{{ .Values.statefulset.imageVersion}}
+        envFrom:
+        - configMapRef:
+            name: mysql-configmap
+        - secretRef:
+            name: mysql-secrets
+        # ports:
+        # - containerPort: 80
+        #   name: mysql
+        volumeMounts:
+        - name: mysql-statefulset-pvc
+          mountPath: {{ .Values.statefulset.mountPath }} 
+  volumeClaimTemplates:                                         # This is equal to PVC defination 
+  - metadata:
+      name: mysql-statefulset-pvc
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      storageClassName: "roboshop-ebs-dynamic-sc"        # name taken from D:\All_tools_concepts_practice\993-k8s-roboshop-proj-using-Helm\roboshop-ebs-storageclass.yaml we need to create that first
+      resources:
+        requests:
+          storage: 2Gi

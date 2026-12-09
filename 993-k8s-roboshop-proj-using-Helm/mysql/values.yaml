@@ -1,0 +1,6 @@
+statefulset:
+  replicas: 2
+  imageName: mysql
+  imageVersion: v1
+  componentName: mysql
+  mountPath: /var/lib/mysql
