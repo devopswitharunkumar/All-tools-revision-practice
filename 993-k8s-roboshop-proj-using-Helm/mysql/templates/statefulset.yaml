@@ -27,6 +27,8 @@ spec:
       containers:
       - name: {{ .Values.statefulset.componentName }} 
         image: narupallearun/{{ .Values.statefulset.imageName }}:{{ .Values.statefulset.imageVersion}}
+        args:
+        - "--ignore-db-dir=lost+found"
         envFrom:
         - configMapRef:
             name: mysql-configmap
