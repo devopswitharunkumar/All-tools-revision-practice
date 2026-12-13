@@ -1,0 +1,37 @@
+apiVersion: apps/v1 
+kind: Deployment
+metadata: 
+  name: {{ .Values.deployment.componentName }}
+  namespace: roboshop
+  labels:
+    app: user
+    project: roboshop
+    tier: backend 
+spec:
+  replicas: {{ .Values.deployment.replicas }}
+  selector:
+    matchLabels: 
+      app: user
+      project: roboshop
+      tier: backend 
+  template:
+    metadata:
+      labels:
+        app: user
+        project: roboshop
+        tier: backend 
+    spec:
+      containers:
+      - name: {{ .Values.deployment.componentName }}
+        image: narupallearun/{{ .Values.deployment.imageName }}:{{ .Values.deployment.imageVersion }}
+        imagePullPolicy: Always 
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "128Mi"
+          limits:
+            cpu: "100m"
+            memory: "256Mi"
+        envFrom:
+        - configMapRef:
+            name: user-configmap
