@@ -1,0 +1,7 @@
+deployment:
+  replicas: 2
+  imageName: cart
+  imageVersion: v1
+  componentName: cart
+hpa:
+  averageUtilization: 70

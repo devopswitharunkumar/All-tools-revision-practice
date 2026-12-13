@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.deployment.componentName }}
+  namespace: roboshop
+  labels:
+    app: cart
+    project: roboshop
+    tier: backend 
+spec:
+  ports:
+  - name: cart
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+  type: clusterIP       # no need to mention also fine this type is by default
+  selector:          # this and template lables in statefulset should match 
+    app: cart
+    project: roboshop
+    tier: backend 
