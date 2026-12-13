@@ -1,0 +1,40 @@
+
+apiVersion: apps/v1 
+kind: Deployment
+metadata: 
+  name: web-ds
+  namespace: roboshop
+  labels:
+    app: web
+    project: roboshop
+    tier: frontend 
+spec:
+  replicas: 1
+  selector:
+    matchLabels: 
+      app: web
+      project: roboshop
+      tier: frontend 
+  template:
+    metadata:
+      labels:
+        app: web
+        project: roboshop
+        tier: frontend 
+    spec:
+      containers:
+      - name: web
+        image: narupallearun/web:v1
+        imagePullPolicy: Always 
+        volumeMounts:
+        - name: nginx-conf
+          mountPath: /etc/nginx/nginx.conf
+          subPath: nginx.conf
+          readOnly: true
+      volumes:            # we need to write this equal to containers name 
+      - name: nginx-conf
+        configMap: 
+          name: web-configmap
+          items:
+          - key: nginx.conf     # refer this name in above ConfigMap.data   block 
+            path: nginx.conf
