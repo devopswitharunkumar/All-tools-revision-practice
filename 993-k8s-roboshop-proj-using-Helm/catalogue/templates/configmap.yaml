@@ -1,0 +1,12 @@
+apiVersion: v1 
+kind: ConfigMap
+metadata:
+  name: catalogue-configmap 
+  namespace: roboshop
+  labels:
+    app: catalogue
+    project: roboshop
+    tier: backend 
+data:
+  MONGO: "true"
+  MONGO_URL: "mongodb://mongodb:27017/catalogue"
