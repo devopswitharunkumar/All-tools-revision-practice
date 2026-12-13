@@ -1,0 +1,7 @@
+deployment:
+  replicas: 2
+  imageName: payment
+  imageVersion: v1
+  componentName: payment
+hpa:
+  averageUtilization: 70
