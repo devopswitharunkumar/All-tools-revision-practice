@@ -4,17 +4,17 @@ metadata:
   name: {{ .Values.deployment.componentName }}
   namespace: roboshop
   labels:
-    app: catalogue
+    app: user
     project: roboshop
     tier: backend 
 spec:
   ports:
-  - name: catalogue
+  - name: user
     protocol: TCP
     port: 8080
     targetPort: 8080
   type: clusterIP       # no need to mention also fine this type is by default
   selector:          # this and template lables in statefulset should match 
-    app: catalogue
+    app: user
     project: roboshop
     tier: backend 
