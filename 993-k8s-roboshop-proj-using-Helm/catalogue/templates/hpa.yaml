@@ -2,6 +2,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: catalogue      # hpa name 
+  namespace: roboshop 
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
