@@ -1,0 +1,73 @@
+apiVersion: apps/v1 
+kind: Deployment 
+metadata:
+  name: app2
+  namespace: roboshop
+  labels:
+    app: app2    
+    env: prod 
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:                  # DeploymentSet labels 
+      app: app2
+      env: prod 
+  template:               # Pod defination 
+    metadata:
+      labels:                 # this labels & above selector labels should match, no need to matcg metadata labels 
+        app: app2    
+        env: prod  
+    spec:
+      containers:   
+      - name: app2-cont
+        image: narupallearun/app2:v1
+        imagePullPolicy: Always
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "128Mi"
+          limits:
+            cpu: "100m"
+            memory: "256Mi"
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app2
+  namespace: roboshop
+spec:
+  type: ClusterIP
+  selector: 
+    app: app2    
+    env: prod 
+  ports:
+  - protocol: TCP
+    port: 80              # Service port -- hit by users http://<service_name>:80
+    targetPort: 80      #container port
+---
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app2
+  annotations: 											#Annotations used for external functionality and labels used for selecting the resources inside the cluster 
+    alb.ingress.kubernetes.io/scheme: internet-facing					# type of internet facinf alb creation
+    alb.ingress.kubernetes.io/target-type: ip	
+    alb.ingress.kubernetes.io/tags: Environment=dev,Team=test,Project=RoboShop
+    alb.ingress.kubernetes.io/group.name: devopswitharun
+	
+spec:
+  ingressClassName: alb				#mention here or in annotations also fine   
+  rules:
+  - host: "app2.devopswitharun.online"
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/"
+        backend:
+          service:
+            name: app2    #service name above app2 
+            port:
+              number: 80
