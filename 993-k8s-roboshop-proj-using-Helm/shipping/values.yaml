@@ -1,0 +1,7 @@
+deployment:
+  replicas: 2
+  imageName: shipping
+  imageVersion: v1
+  componentName: shipping
+hpa:
+  averageUtilization: 70
