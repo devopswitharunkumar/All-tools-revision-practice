@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: node-sel-pod 
+spec:
+  containers:
+  - name: node-sel--container
+    image: nginx 
+    ports:
+    - containerPort: 80 
+      protocol: TCPto containers block
+  nodeSelector:           #write equally 
+    project: roboshop 
