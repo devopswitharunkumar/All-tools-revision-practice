@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: taint-pod 
+spec:
+  containers:
+  - name: taint-container
+    image: nginx 
+    ports:
+    - containerPort: 80 
+      protocol: TCP
+  tolerations:
+  - key: "project" 
+    operator: "Equal"
+    value: "roboshop"
+    effect: "NoSchedule"
+  # OR
+  # tolerations:
+  # - key: "project" 
+  #   operator: "Exists"
+  #   effect: "NoSchedule"
