@@ -16,17 +16,9 @@ spec:
         values:
         - roboshop
     preferredDuringSchedulingIgnoredDuringExecution:
-      - weight: 100
         preference:
           matchExpressions:
           # - key: topology.kubernetes.io/zone
-          - key: project
-            operator: In
-            values:
-            - roboshop
-      - weight: 10
-        preference:
-          matchExpressions:
           - key: project
             operator: In
             values:
