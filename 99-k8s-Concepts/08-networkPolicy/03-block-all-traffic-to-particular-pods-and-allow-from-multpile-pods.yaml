@@ -1,0 +1,56 @@
+# You want to block all incoming (Ingress) and outgoing (Egress) traffic for Pods labelled app: mysql in the dev namespace. And Allow incomming traffic only from multiple pods which has labels 
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: block-all-traffic-to-particular-pods-and-allow-from-multpile-pods
+  namespace: dev
+spec:
+  podSelector:
+    matchLabels:
+      app: mysql
+  policyTypes:
+  - Ingress
+  - Egress  
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          type: dev     
+      podSelector:
+        matchLabels:
+          app: shipping
+          
+    - namespaceSelector:
+        matchLabels:
+          type: prod     
+      podSelector:
+        matchLabels:
+          app: redis
+    ports:
+    - protocol: TCP
+      port: 8080 
+    - protocol: TCP 
+      port: 3306              
+
+# We can also write like this 
+# # OR condition any one of the labels should match 
+#   - from:
+#     - namespaceSelector:
+#         matchExpressions:
+#         - key: dev  
+#           operator: in
+#           values:
+#           - catalogue
+#           - cart 
+# # And condition both labels should match 
+#   - from:
+#     - namespaceSelector:
+#         matchExpressions:
+#         - key: dev  
+#           operator: In
+#           values:
+#           - catalogue
+#         - key: dev
+#           operator: In
+#           values:
+#           - cart

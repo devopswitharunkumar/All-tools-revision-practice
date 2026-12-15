@@ -1,0 +1,31 @@
+# You want to block all incoming (Ingress) and outgoing (Egress) traffic for Pods labelled app: mysql in the dev namespace. And Allow incomming traffic only from shipping pods which has labels app: shipping & particular port
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: block-all-traffic-to-particular-pods-and-allow-from-particular-podsblock-all-traffic-to-particular-pods
+  namespace: dev
+spec:
+  podSelector:
+    matchLabels:
+      app: mysql
+  policyTypes:
+  - Ingress
+  - Egress  
+# Dev namespace lo vunna mysql pods ki incoming and outgoing traffic block chesthadi 
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          type: namespace      # namespace level labels not namespace name 
+    # but if u want to select from namespace name we can do like 
+    # - namespaceSelector:
+    #     matchLabels:
+    #       kubernetes.io/metadata.name: shipping           # Shipping is the namespace name 
+      podSelector:
+        matchLabels:
+          app: shipping
+    ports:
+    - protocol: TCP
+      port: 8080                # targetPort variables will nto work 
+# Dev namespace lo vunna mysql pods ki incoming and outgoing traffic block chesthadi & from shipping pods ki ee labels vunnayo app: shipping ave access cheyyagalavu and specific port through only 
+

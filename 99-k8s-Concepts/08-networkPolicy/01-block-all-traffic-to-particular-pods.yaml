@@ -1,0 +1,15 @@
+# You want to block all incoming (Ingress) and outgoing (Egress) traffic for Pods labelled app: mysql in the dev namespace.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: block-all-traffic-to-particular-pods
+  namespace: dev
+spec:
+  podSelector:
+    matchLabels:
+      app: mysql
+  policyTypes:
+  - Ingress
+  - Egress  
+
+# Dev namespace lo vunna mysql pods ki incoming and outgoing traffic block chesthadi 
