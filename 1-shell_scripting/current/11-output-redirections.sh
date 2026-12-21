@@ -9,7 +9,7 @@ G="\e[32m"
 Y="\e[33m"
 N="\e[0m"
 
-Timestamp=$(date +%F-%H-%M-%S)
+Timestamp=$(date +%F-%H-%M-%S)      #OR  $(date +%F-%T)
 LOG_FILE=/tmp/$0-$Timestamp.log
 
 if [ $ID -eq 0 ];then
