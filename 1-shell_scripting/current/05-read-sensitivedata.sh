@@ -1,11 +1,11 @@
 #!/bin/bash
-echo "Enter name below"
-read name
-echo "Hello $name"
 
-read -p "Enter ur name: " name
-echo "Hello $name"
+echo "Enter Your Username : " 
+read username
+echo "Username is : $username" 
+echo "Enter Your Password : " 
+read -s password                 # OR   read -s -p "Enter password: " password
+echo "Password is : $password"         
 
-echo "Enter password"
-read -s password
-echo "$password"
+read -p "Enter Your Environment : " ENVIRONMENT 
+echo "Environment is : $ENVIRONMENT" 
