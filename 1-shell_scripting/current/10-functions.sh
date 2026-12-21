@@ -38,3 +38,17 @@ check_status $? "Install git"
 
 dnf install nginx -y 
 check_status $? "Install nginx"
+
+# OR we can define function like below and pass 
+# check_status(){
+#     package=$1
+#     if dnf install "$package" -y; then 
+#         echo -e "$G $2 Success $N"
+#     else
+#         echo -e "$G $2 Failed $N" 
+#     fi
+# }
+
+# check_status mysql "Install mysql"
+# check_status git "Install git"
+# check_status nginx "Install nginx"
