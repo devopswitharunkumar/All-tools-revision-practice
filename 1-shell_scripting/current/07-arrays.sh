@@ -6,4 +6,4 @@ echo "1st fruit is : ${fruits[0]}"
 echo "2nd fruit is : ${fruits[1]}"
 echo "3rd fruit is : ${fruits[2]}"
 echo "All fruits   : ${fruits[@]}"
-echo "No of elements in the array : ${#FRUITS[@]}"      #o/p : 3
+echo "No of elements in the array : ${#fruits[@]}"      #o/p : 3
