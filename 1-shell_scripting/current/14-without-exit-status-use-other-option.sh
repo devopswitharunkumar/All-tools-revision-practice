@@ -8,7 +8,7 @@ dnf install nginx -y
 
 echo "Before wrong command"
 
-systemctl ena nginx
+systemctl enable nginx
 
 echo "Before wrong command"
 
