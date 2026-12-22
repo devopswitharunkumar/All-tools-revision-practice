@@ -3,13 +3,14 @@
 source_dir="app/shell_logs"
 
 if [ -d "$source_dir" ];then
-    echo "dir already exists"
+    echo "Directory already exists : $source_dir"
 else 
     mkdir -p app/shell_logs
-    echo "creating source directory.."
+    echo "Created new source directory.."
+    
 fi
 
-# Create a logs files if not exists 
+# Create a logs files if not exists inside source directory
 cd app/shell_logs/
  
 echo "within 14 days & other than .log these files should not delete" 
