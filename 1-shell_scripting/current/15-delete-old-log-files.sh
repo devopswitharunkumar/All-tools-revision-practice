@@ -10,29 +10,34 @@ else
 fi
 
 cd app/shell_logs/
+ 
+echo "within 14 days these files should not delete" 
+touch -t 202612170123 mongodb.log
+touch -t 202612180123 redis.log
+touch -t 202612160527 mysql.log
 
-touch -d 20260911 old_file1.log
-touch -d 20250711 old_file2.log
-touch -d 20260923 file3.log
-touch -d "10 days ago" file4.log
-touch -d "2026-07-11 14:02:45" old_file5.log
-touch -d "2024-02-14 13:19:32" old_file6.log
-touch -d 20260929 file7.log
-touch -d 20260930 file8.log
+echo "After 14 days these files should be delete" 
+touch -t 202609120123 catalogue.log
+touch -t 202609120123 cart.log
+touch -d "16 days ago" user.log
+touch -d "21 days ago" shipping.log
+touch -d "2025-11-14 11:25:56" payment.log
+touch -d "2023-01-23 03:45:23" dispatch.log 
 
 echo "new log files created.."
 pwd
 echo "currently in log files folder"
-Files_to_delete=$(find . -type f -mtime +14 -iname "*.log")
+Files_to_delete=$(find D:/All_tools_concepts_practice/1-shell_scripting/current/app/shell_logs -type f -mtime +14 -iname "*.log")       
+echo "List of files : $Files_to_delete"
 
 while IFS= read -r log 
 do 
     echo "Deleteing the file: $log"
     if [ -f "$log" ];then
         rm -rf "$log"
-        echo "Deleted successfully"
+        echo "Log File Deleted Successfully : $log"
     else 
-        echo "file doesn't exists"
+        echo "$log : file doesn't exists"
     fi
 done <<< $Files_to_delete
 
