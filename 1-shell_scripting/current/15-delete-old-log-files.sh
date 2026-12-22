@@ -9,6 +9,7 @@ else
     echo "creating source directory.."
 fi
 
+# Create a logs files if not exists 
 cd app/shell_logs/
  
 echo "within 14 days these files should not delete" 
@@ -24,20 +25,18 @@ touch -d "21 days ago" shipping.log
 touch -d "2025-11-14 11:25:56" payment.log
 touch -d "2023-01-23 03:45:23" dispatch.log 
 
-echo "new log files created.."
-pwd
-echo "currently in log files folder"
+echo "new log files created.. & currently in log files folder"
 Files_to_delete=$(find D:/All_tools_concepts_practice/1-shell_scripting/current/app/shell_logs -type f -mtime +14 -iname "*.log")       
 echo "List of files : $Files_to_delete"
 
-while IFS= read -r log 
+while IFS= read -r log_file 
 do 
-    echo "Deleteing the file: $log"
-    if [ -f "$log" ];then
-        rm -rf "$log"
-        echo "Log File Deleted Successfully : $log"
+    echo "Deleteing the log file: $log_file"
+    if [ -f "$log_file" ];then
+        rm -rf "$log_file"
+        echo "Log File Deleted Successfully : $log_file"
     else 
-        echo "$log : file doesn't exists"
+        echo "$log_file : file doesn't exists"
     fi
 done <<< $Files_to_delete
 
