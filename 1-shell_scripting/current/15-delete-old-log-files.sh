@@ -12,10 +12,12 @@ fi
 # Create a logs files if not exists 
 cd app/shell_logs/
  
-echo "within 14 days these files should not delete" 
+echo "within 14 days & other than .log these files should not delete" 
 touch -t 202612170123 mongodb.log
 touch -t 202612180123 redis.log
 touch -t 202612160527 mysql.log
+touch -d "2023-01-23 03:45:23" ship.java
+touch -t 202602190337 node.yaml
 
 echo "After 14 days these files should be delete" 
 touch -t 202609120123 catalogue.log
