@@ -7,14 +7,17 @@ if [ -d "$File" ];then
 else 
     mkdir -p userdetails
     echo "dir created"
-    echo "Arun:PASS:1" > userdetails/details.txt
+    echo "Arun:PASS1:1" > "$File"
+    echo "Ravi:PASS2:2" >> "$File"
+    echo "Kumar:PASS3:3" >> "$File"
     cat details.txt 
 fi 
 
-pwd
 while IFS=":" read -r username password user_id
 do 
-    echo "username": $username
-    echo "password": $password
-    echo "user_id": $user_id
-done < $File 
+    echo "User_name": $username
+    echo "Password": $password
+    echo "User_ID": $user_id
+done < "$File"
+
+#  ":"      --> deleimeter -- which seperate the content 
